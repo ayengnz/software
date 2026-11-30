@@ -12,6 +12,9 @@
 // Counts per full revolution assuming 4x quadrature decoding
 #define COUNTS_PER_REV 2400.0f
 
+// Firmware version, reported by the ID command
+#define FW_VERSION "2.0"
+
 // BLE UUIDs
 #define SERVICE_UUID            "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
 #define NOTIFY_CHARACTERISTIC   "6e400002-b5a3-f393-e0a9-e50e24dcca9e"
@@ -121,7 +124,7 @@ BLECharacteristic* pNotifyCharacteristic = nullptr;
 BLECharacteristic* pCommandCharacteristic = nullptr;
 
 /**
- * Handles START / STOP / RESET. Shared by the BLE command characteristic and
+ * Handles START / STOP / RESET / ID / NAME. Shared by the BLE command characteristic and
  * the USB serial port so both should behave identically
  */
 void handleCommand(String cmd) {
@@ -148,6 +151,18 @@ void handleCommand(String cmd) {
   else if (cmd == "STOP") {
     streamingEnabled = false;
     Serial.println("# STOP");
+  }
+  else if (cmd == "ID") {
+    // One JSON line so the web app can tell what kind of sensor this is
+    char json[96];
+    snprintf(json, sizeof(json),
+             "{\"type\":\"rotary\",\"fw\":\"%s\",\"name\":\"%s\"}",
+             FW_VERSION, devName);
+    Serial.println(json);
+    if (pNotifyCharacteristic != nullptr) {
+      pNotifyCharacteristic->setValue((uint8_t*)json, strlen(json));
+      pNotifyCharacteristic->notify();
+    }
   }
   else if (cmd.startsWith("NAME ")) {
     String n = cmd.substring(5);
