@@ -47,6 +47,26 @@ One JSON object per line:
 | `angularVelocity` | rad/s, least squares over the last 5 samples (4 decimals) |
 | `count` | Encoder counts since the last `RESET` (2400 per revolution) |
 
+## Data line (ultrasonic, firmware 2.0)
+`esp32-ultrasound` (BLE + USB) and `esp32-ultrasound-just-serial` (USB only). ID type `ultrasonic`, default name `US-?`.
+
+```
+{"t":120,"n":2,"distance":0.4521}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `t` | Milliseconds since `START` |
+| `n` | Sample sequence number. Skipped when no echo is received, so gaps mean missed pings |
+| `distance` | Metres, minus the offset set by `RESET` (4 decimals) |
+
+BLE: service `8bac7fbb-9890-4fef-8e2a-05c75fabe512`, notify `85af4282-a704-4944-814d-5dc715d6bd67`, command (write) `85af4283-a704-4944-814d-5dc715d6bd67`. Sample every 60 ms. 1.x sent a binary float at 9600 baud; 2.0 is text at 115200.
+
+## Light sensor (firmware 2.0)
+`esp32-sensor-light-softAP`. WiFi softAP `ESP32`, websocket `ws://192.168.4.1/ws`. ID type `light`, default name `LS-?`.
+- On connect the device sends the ID line. It also answers `ID` and `NAME` sent over the websocket or USB serial.
+- Data is unchanged: one plain number per message, raw ADC 0-4095, every 1 s.
+
 ## Log lines
 Lines starting with `#` are status messages for people, not data. Examples: `# START`, `# STOP`, `# RESET`, `# device connected`, `# name saved: RS-2 - restarting`, `# unknown command: ID`.
 
