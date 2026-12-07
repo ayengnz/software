@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" font-family="Helvetica,Arial,sans-serif">
+<rect width="960" height="720" fill="#fff"/>
+<text x="30" y="38" font-size="21" font-weight="bold" fill="#111">Ultrasonic sensor wiring: ESP32 30-pin USB-C (HW-394) + US-100 (UART mode)</text>
+<rect x="100" y="62" width="280" height="480" rx="8" fill="#14181f" stroke="#000" stroke-width="2"/>
+<circle cx="114" cy="76" r="7" fill="#fff" stroke="#888"/>
+<circle cx="366" cy="76" r="7" fill="#fff" stroke="#888"/>
+<circle cx="114" cy="528" r="7" fill="#fff" stroke="#888"/>
+<circle cx="366" cy="528" r="7" fill="#fff" stroke="#888"/>
+<rect x="190.0" y="50" width="100" height="250" rx="3" fill="#2a2f38" stroke="#000"/>
+<path d="M202.0 60 h12 v14 h12 v-14 h12 v14 h12 v-14 h12 v14 h12" fill="none" stroke="#777" stroke-width="2"/>
+<rect x="196.0" y="90" width="88" height="200" rx="3" fill="#d9d9d9" stroke="#999"/>
+<text x="240.0" y="185" font-size="12" fill="#555" text-anchor="middle">ESP32</text><text x="240.0" y="201" font-size="10" fill="#555" text-anchor="middle">WROOM-32</text>
+<rect x="210.0" y="322" width="12" height="7" fill="#e33"/><text x="216.0" y="317" font-size="9" fill="#fff" text-anchor="middle">PWR</text>
+<rect x="258.0" y="322" width="12" height="7" fill="#39f"/><text x="264.0" y="317" font-size="9" fill="#fff" text-anchor="middle">D2</text>
+<rect x="195.0" y="350" width="34" height="24" fill="#333"/><text x="212.0" y="386" font-size="8" fill="#aaa" text-anchor="middle">AMS1117</text>
+<rect x="248.0" y="345" width="34" height="50" fill="#222"/><text x="265.0" y="406" font-size="8" fill="#aaa" text-anchor="middle">USB-UART</text>
+<text x="240.0" y="432" font-size="9" fill="#aaa" text-anchor="middle">HW-394</text>
+<rect x="175.0" y="482" width="20" height="20" fill="#ccc" stroke="#666"/><circle cx="185.0" cy="492" r="5" fill="#888"/><text x="185.0" y="476" font-size="9" fill="#fff" text-anchor="middle">EN</text>
+<rect x="285.0" y="482" width="20" height="20" fill="#ccc" stroke="#666"/><circle cx="295.0" cy="492" r="5" fill="#888"/><text x="295.0" y="476" font-size="9" fill="#fff" text-anchor="middle">BOOT</text>
+<rect x="220.0" y="520" width="40" height="30" rx="8" fill="#bbb" stroke="#555"/><text x="240.0" y="539" font-size="9" fill="#222" text-anchor="middle">USB-C</text>
+<circle cx="115" cy="110" r="5" fill="#d4af37"/><text x="125" y="115" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">EN</text>
+<circle cx="115" cy="138" r="5" fill="#d4af37"/><text x="125" y="143" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">VP</text>
+<circle cx="115" cy="166" r="5" fill="#d4af37"/><text x="125" y="171" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">VN</text>
+<circle cx="115" cy="194" r="5" fill="#d4af37"/><text x="125" y="199" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">D34</text>
+<circle cx="115" cy="222" r="5" fill="#d4af37"/><text x="125" y="227" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">D35</text>
+<circle cx="115" cy="250" r="5" fill="#d4af37"/><text x="125" y="255" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">D32</text>
+<circle cx="115" cy="278" r="5" fill="#d4af37"/><text x="125" y="283" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">D33</text>
+<circle cx="115" cy="306" r="5" fill="#d4af37"/><text x="125" y="311" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">D25</text>
+<circle cx="115" cy="334" r="5" fill="#d4af37"/><text x="125" y="339" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">D26</text>
+<circle cx="115" cy="362" r="5" fill="#d4af37"/><text x="125" y="367" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">D27</text>
+<circle cx="115" cy="390" r="5" fill="#d4af37"/><text x="125" y="395" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">D14</text>
+<circle cx="115" cy="418" r="5" fill="#d4af37"/><text x="125" y="423" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">D12</text>
+<circle cx="115" cy="446" r="5" fill="#d4af37"/><text x="125" y="451" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">D13</text>
+<circle cx="115" cy="474" r="5" fill="#d4af37"/><text x="125" y="479" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">GND</text>
+<circle cx="115" cy="502" r="5" fill="#d4af37"/><text x="125" y="507" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff">VIN</text>
+<circle cx="365" cy="110" r="5" fill="#d4af37" stroke="none" stroke-width="3"/><text x="355" y="115" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff" text-anchor="end">D23</text>
+<circle cx="365" cy="138" r="5" fill="#d4af37" stroke="none" stroke-width="3"/><text x="355" y="143" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff" text-anchor="end">D22</text>
+<circle cx="365" cy="166" r="5" fill="#d4af37" stroke="none" stroke-width="3"/><text x="355" y="171" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff" text-anchor="end">TX0</text>
+<circle cx="365" cy="194" r="5" fill="#d4af37" stroke="none" stroke-width="3"/><text x="355" y="199" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff" text-anchor="end">RX0</text>
+<circle cx="365" cy="222" r="5" fill="#d4af37" stroke="none" stroke-width="3"/><text x="355" y="227" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff" text-anchor="end">D21</text>
+<circle cx="365" cy="250" r="5" fill="#d4af37" stroke="none" stroke-width="3"/><text x="355" y="255" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff" text-anchor="end">D19</text>
+<circle cx="365" cy="278" r="5" fill="#d4af37" stroke="none" stroke-width="3"/><text x="355" y="283" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff" text-anchor="end">D18</text>
+<circle cx="365" cy="306" r="5" fill="#d4af37" stroke="none" stroke-width="3"/><text x="355" y="311" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff" text-anchor="end">D5</text>
+<circle cx="365" cy="334" r="7" fill="#fff" stroke="#e9b000" stroke-width="3"/><text x="355" y="339" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#ffe066" text-anchor="end">D17</text>
+<circle cx="365" cy="362" r="7" fill="#fff" stroke="#2a9d3f" stroke-width="3"/><text x="355" y="367" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#ffe066" text-anchor="end">D16</text>
+<circle cx="365" cy="390" r="5" fill="#d4af37" stroke="none" stroke-width="3"/><text x="355" y="395" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff" text-anchor="end">D4</text>
+<circle cx="365" cy="418" r="5" fill="#d4af37" stroke="none" stroke-width="3"/><text x="355" y="423" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff" text-anchor="end">D2</text>
+<circle cx="365" cy="446" r="5" fill="#d4af37" stroke="none" stroke-width="3"/><text x="355" y="451" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#fff" text-anchor="end">D15</text>
+<circle cx="365" cy="474" r="7" fill="#fff" stroke="#111" stroke-width="3"/><text x="355" y="479" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#ffe066" text-anchor="end">GND</text>
+<circle cx="365" cy="502" r="7" fill="#fff" stroke="#d62828" stroke-width="3"/><text x="355" y="507" font-size="13" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#ffe066" text-anchor="end">3V3</text>
+<rect x="620" y="240" width="200" height="180" rx="6" fill="#2b6cb0" stroke="#163d66" stroke-width="2"/>
+<circle cx="750" cy="295" r="30" fill="#c0c0c0" stroke="#666" stroke-width="3"/><circle cx="750" cy="295" r="18" fill="#333"/>
+<circle cx="750" cy="365" r="30" fill="#c0c0c0" stroke="#666" stroke-width="3"/><circle cx="750" cy="365" r="18" fill="#333"/>
+<text x="720" y="260" font-size="14" font-weight="bold" fill="#fff" text-anchor="middle">US-100</text>
+<circle cx="620" cy="270" r="6" fill="#d4af37"/><text x="632" y="274" font-size="11" fill="#fff">VCC</text>
+<circle cx="620" cy="300" r="6" fill="#d4af37"/><text x="632" y="304" font-size="11" fill="#fff">Trig/TX</text>
+<circle cx="620" cy="330" r="6" fill="#d4af37"/><text x="632" y="334" font-size="11" fill="#fff">Echo/RX</text>
+<circle cx="620" cy="360" r="6" fill="#d4af37"/><text x="632" y="364" font-size="11" fill="#fff">GND</text>
+<circle cx="620" cy="390" r="6" fill="#d4af37"/><text x="632" y="394" font-size="11" fill="#fff">GND</text>
+<rect x="640" y="402" width="30" height="12" fill="#111"/><text x="675" y="412" font-size="10" fill="#fff">jumper ON</text>
+<path d="M365 502 H395 V580 H860 V220 H600 V270 H620" fill="none" stroke="#d62828" stroke-width="4" stroke-linejoin="round"/>
+<path d="M365 334 H460 V300 H620" fill="none" stroke="#e9b000" stroke-width="4" stroke-linejoin="round"/>
+<path d="M365 362 H490 V330 H620" fill="none" stroke="#2a9d3f" stroke-width="4" stroke-linejoin="round"/>
+<path d="M365 474 H520 V390 H620" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+<text x="30" y="620" font-size="14" font-weight="bold" fill="#111">Connections</text>
+<rect x="30" y="632" width="24" height="8" fill="#d62828"/><text x="64" y="642" font-size="12" fill="#111">3V3</text><text x="200" y="642" font-size="12" fill="#111">-&gt; VCC</text><text x="300" y="642" font-size="12" fill="#555">Power, 3.3 V (no level shifting)</text>
+<rect x="30" y="652" width="24" height="8" fill="#e9b000"/><text x="64" y="662" font-size="12" fill="#111">D17 (GPIO17, TX2)</text><text x="200" y="662" font-size="12" fill="#111">-&gt; Trig/TX</text><text x="300" y="662" font-size="12" fill="#555">ESP32 sends 0x55 / 0x50</text>
+<rect x="30" y="672" width="24" height="8" fill="#2a9d3f"/><text x="64" y="682" font-size="12" fill="#111">D16 (GPIO16, RX2)</text><text x="200" y="682" font-size="12" fill="#111">-&gt; Echo/RX</text><text x="300" y="682" font-size="12" fill="#555">Sensor replies, 9600 8N1</text>
+<rect x="30" y="692" width="24" height="8" fill="#111"/><text x="64" y="702" font-size="12" fill="#111">GND (right side)</text><text x="200" y="702" font-size="12" fill="#111">-&gt; GND</text><text x="300" y="702" font-size="12" fill="#555">Either US-100 GND pin</text>
+<text x="560" y="642" font-size="12" fill="#111">Jumper on back of US-100 must be fitted (UART mode).</text>
+<text x="560" y="662" font-size="12" fill="#111">No reply on serial ("# sensor timeout"): swap D16 / D17.</text>
+<text x="560" y="682" font-size="12" fill="#111">Arduino IDE board: ESP32 Dev Module.</text>
+<rect x="500" y="278" width="106" height="16" rx="3" fill="#fff" stroke="#e9b000" stroke-width="1.5"/><text x="504" y="290" font-size="11" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#111">D17 -> Trig/TX</text><rect x="505" y="306" width="106" height="16" rx="3" fill="#fff" stroke="#2a9d3f" stroke-width="1.5"/><text x="509" y="318" font-size="11" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#111">D16 -> Echo/RX</text><rect x="385" y="452" width="78" height="16" rx="3" fill="#fff" stroke="#111" stroke-width="1.5"/><text x="389" y="464" font-size="11" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#111">GND -> GND</text><rect x="405" y="508" width="78" height="16" rx="3" fill="#fff" stroke="#d62828" stroke-width="1.5"/><text x="409" y="520" font-size="11" font-family="Consolas,Menlo,DejaVu Sans Mono,monospace" fill="#111">3V3 -> VCC</text></svg>

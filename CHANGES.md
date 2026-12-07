@@ -1,3 +1,17 @@
+# Ultrasonic motion sensor, firmware 2.0 (esp32-ultrasonic-sensor.ino)
+
+New sketch: `esp32/esp32-ultrasonic-sensor/esp32-ultrasonic-sensor.ino`, with wiring diagram `wiring-esp32-us100.svg`. Replaces the older `esp32-ultrasound` and `esp32-ultrasound-just-serial` sketches (kept for reference; they use a binary float format the new app does not read).
+
+## What it does
+- Same structure and protocol as the rotary sensor firmware 2.0: BLE and USB serial at 115200, commands `START`, `STOP`, `RESET`, `NAME`, `ID`, one JSON line per sample, `#` log lines on USB only.
+- Type string `ultrasonic`, its own BLE service UUIDs (see PROTOCOL.md), default name `US-?`.
+- US-100 in UART mode on UART2 (GPIO 16/17) at 9600 baud: `0x55` reads distance in mm, `0x50` reads temperature.
+- 20 Hz. Distance in metres, velocity and acceleration computed on the ESP32 by least squares, temperature once a second.
+- `RESET` zeroes the distance at the current position. It runs in `loop()` so only one task uses the sensor UART.
+
+## How to flash
+Same steps as the rotary firmware below, opening `esp32-ultrasonic-sensor.ino`. After upload, open the Serial Monitor at 115200 baud: it prints `# sensor ok, distance mm: <n>` on boot, then send `NAME US-1` to name the unit.
+
 # Changes in firmware 2.0 (esp32-rotary-motion-sensor.ino)
 
 Base: `esp32/esp32-rotary-motion-sensor/esp32-rotary-motion-sensor.ino` from ayengnz/software.
