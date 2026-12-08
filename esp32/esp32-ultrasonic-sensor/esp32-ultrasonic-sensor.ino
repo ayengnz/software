@@ -57,6 +57,8 @@ int   tempC = -100;      // last temperature, -100 = not read yet
 
 // start and stop boolean
 volatile bool streamingEnabled = false;
+// START arrives on the BLE task; it is applied in loop() so it never lands mid-sample
+volatile bool startPending = false;
 
 // sampling cadence
 #define SAMPLE_MS 50
@@ -188,12 +190,7 @@ void handleCommand(String cmd) {
     Serial.println("# RESET");
   }
   else if (cmd == "START") {
-    fitReset();
-    streamStartMs = millis();
-    nextSampleMs  = streamStartMs;
-    sampleSeq = 0;               // sample 0 also reads the temperature
-    streamingEnabled = true;
-    Serial.println("# START");
+    startPending = true;
   }
   else if (cmd == "STOP") {
     streamingEnabled = false;
@@ -315,6 +312,17 @@ void setup() {
 void loop() {
   if (Serial.available()) {
     handleCommand(Serial.readStringUntil('\n'));
+  }
+
+  if (startPending) {
+    startPending = false;
+    while (usSerial.available()) usSerial.read();
+    fitReset();
+    streamStartMs = millis();
+    nextSampleMs  = streamStartMs;
+    sampleSeq = 0;               // sample 0 also reads the temperature
+    streamingEnabled = true;
+    Serial.println("# START");
   }
 
 
