@@ -7,7 +7,7 @@ New sketch: `esp32/esp32-ultrasonic-sensor/esp32-ultrasonic-sensor.ino`, with wi
 - Type string `ultrasonic`, its own BLE service UUIDs (see PROTOCOL.md), default name `US-?`.
 - US-100 in UART mode on UART2 (GPIO 16/17) at 9600 baud: `0x55` reads distance in mm, `0x50` reads temperature.
 - 20 Hz. Distance in metres, velocity and acceleration computed on the ESP32 by least squares, temperature once a second.
-- `RESET` zeroes the distance at the current position. It runs in `loop()` so only one task uses the sensor UART.
+- Distance is always the actual distance from the sensor face. `RESET` does not change it (it only replies `# RESET`).
 
 ## How to flash
 Same steps as the rotary firmware below, opening `esp32-ultrasonic-sensor.ino`. After upload, open the Serial Monitor at 115200 baud: it prints `# sensor ok, distance mm: <n>` on boot, then send `NAME US-1` to name the unit.

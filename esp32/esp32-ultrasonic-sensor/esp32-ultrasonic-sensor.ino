@@ -52,15 +52,13 @@ HardwareSerial usSerial(2);
 Preferences prefs;
 char devName[24];
 
-// position offset for RESET (m)
-float distOffset = 0.0f;
 float lastRaw = NAN;     // last valid raw distance (m)
 int   tempC = -100;      // last temperature, -100 = not read yet
 
 // start and stop boolean
 volatile bool streamingEnabled = false;
-// RESET arrives on the BLE task; the US-100 is only read from loop()
-volatile bool resetPending = false;
+// START arrives on the BLE task; it is applied in loop() so it never lands mid-sample
+volatile bool startPending = false;
 
 // sampling cadence
 #define SAMPLE_MS 50
@@ -188,16 +186,11 @@ void handleCommand(String cmd) {
   cmd.trim();
 
   if (cmd == "RESET") {
-    // handled in loop() so only one task talks to the US-100 UART
-    resetPending = true;
+    // distance is always measured from the sensor face, so there is nothing to zero
+    Serial.println("# RESET");
   }
   else if (cmd == "START") {
-    fitReset();
-    streamStartMs = millis();
-    nextSampleMs  = streamStartMs;
-    sampleSeq = 0;               // sample 0 also reads the temperature
-    streamingEnabled = true;
-    Serial.println("# START");
+    startPending = true;
   }
   else if (cmd == "STOP") {
     streamingEnabled = false;
@@ -321,14 +314,17 @@ void loop() {
     handleCommand(Serial.readStringUntil('\n'));
   }
 
-  if (resetPending) {
-    resetPending = false;
-    // zero position at the current distance
-    int mm = readDistanceMM();
-    if (mm >= MIN_MM && mm <= MAX_MM) lastRaw = mm / 1000.0f;
-    distOffset = isnan(lastRaw) ? 0.0f : lastRaw;
-    Serial.println("# RESET");
+  if (startPending) {
+    startPending = false;
+    while (usSerial.available()) usSerial.read();
+    fitReset();
+    streamStartMs = millis();
+    nextSampleMs  = streamStartMs;
+    sampleSeq = 0;               // sample 0 also reads the temperature
+    streamingEnabled = true;
+    Serial.println("# START");
   }
+
 
   if (streamingEnabled && (long)(millis() - nextSampleMs) >= 0) {
     nextSampleMs += SAMPLE_MS;
@@ -356,7 +352,7 @@ void loop() {
     }
 
     float raw = isnan(lastRaw) ? 0.0f : lastRaw;
-    float distance = raw - distOffset;
+    float distance = raw;   // from the sensor face
     float velocity = velSlope();
     float acceleration = accQuad();
 

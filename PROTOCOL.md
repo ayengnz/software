@@ -26,7 +26,7 @@ Every sensor streams text lines to the web app over Bluetooth Low Energy (BLE) o
 | --- | --- |
 | `START` | Zero the time base and sequence number, begin streaming a sample every 50 ms. |
 | `STOP` | Stop streaming. |
-| `RESET` | Rotary: zero the angle and count at the current position. Ultrasonic: zero `distance` at the current position (`raw` is unchanged). |
+| `RESET` | Rotary: zero the angle and count at the current position. Ultrasonic: no effect on the data (distance is always measured from the sensor face); replies `# RESET`. |
 | `NAME <1-20 chars>` | Save a new device name and restart. BLE advertises the new name after the restart. |
 | `ID` | (firmware 2.0) Reply with one ID line. |
 
@@ -58,10 +58,10 @@ One JSON object per line, every 50 ms:
 | --- | --- |
 | `t` | Milliseconds since `START` |
 | `n` | Sample sequence number, starts at 0 on `START` |
-| `distance` | Metres from the position at the last `RESET` (4 decimals). Positive is away from the sensor |
+| `distance` | Metres from the sensor face (4 decimals) |
 | `velocity` | m/s, least squares slope over the last 5 valid samples |
 | `acceleration` | m/s², 2c from a quadratic least squares fit over the last 9 valid samples |
-| `raw` | Metres from the sensor face |
+| `raw` | Same as `distance` (kept for older app versions) |
 | `temp` | °C from the US-100, read once a second; `null` until the first read |
 | `ok` | 1 when this sample is a fresh valid reading, 0 when the reading was out of range (0.02 to 4.5 m) or timed out and the last valid distance is repeated |
 
