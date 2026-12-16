@@ -1,3 +1,18 @@
+# Force sensor, firmware 2.0 (esp32-force-sensor.ino)
+
+New sketch: `esp32/esp32-force-sensor/esp32-force-sensor.ino`.
+
+## What it does
+- Same structure and protocol as the other sensors: BLE and USB serial at 115200, commands `START`, `STOP`, `RESET`, `NAME`, `ID`, one JSON line per sample, `#` log lines on USB only.
+- Type string `force`, its own BLE service UUIDs (see PROTOCOL.md), default name `FS-?`.
+- HX711 on GPIO 18 (DT) and 19 (SCK). Streams every sample (10 or 80 per second) as force in newtons, pull positive.
+- `RESET` zeroes (tares) the force. Also zeroed at power on.
+- New `CAL <grams>` command calibrates with a hanging mass and saves it in flash; `CAL CLEAR` forgets it. Until calibrated the sensor uses an estimate and reports `"cal":0`.
+- BLE commands are queued and handled in `loop()`, so the HX711 is only read from one place.
+
+## How to flash
+Same steps as the rotary firmware below, opening `esp32-force-sensor.ino`, after installing the "HX711 Arduino Library" by Bogdan Necula (Library Manager). After upload, open the Serial Monitor at 115200 baud, send `NAME FS-1`, then calibrate: hang nothing and send `RESET`, hang a known mass and send `CAL <grams>`. If pulling reads negative before calibration, set `SWAPPED_SIGNAL_WIRES` to `true`.
+
 # Ultrasonic motion sensor, firmware 2.0 (esp32-ultrasonic-sensor.ino)
 
 New sketch: `esp32/esp32-ultrasonic-sensor/esp32-ultrasonic-sensor.ino`, with wiring diagram `wiring-esp32-us100.svg`. Replaces the older `esp32-ultrasound` and `esp32-ultrasound-just-serial` sketches (kept for reference; they use a binary float format the new app does not read).

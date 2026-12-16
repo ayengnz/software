@@ -2,7 +2,7 @@
 
 Browser based data logging for custom built physics sensors. An ESP32 reads a sensor and streams measurements over Bluetooth Low Energy, a web page connects directly to the board using Web Bluetooth, plots the data, and can export it as CSV.
 
-Built for classroom experiments. Rotational motion with a quadrature encoder, and linear motion with an ultrasonic rangefinder.
+Built for classroom experiments. Rotational motion with a quadrature encoder, linear motion with an ultrasonic rangefinder, and force with a load cell.
 
 ## Hardware
 
@@ -35,3 +35,17 @@ Powered from 3.3 V so no level shifting is needed. If the serial monitor shows `
 Range 0.02 to 4.5 m. Streams distance (m), velocity (m/s), acceleration (m/s²) and temperature (°C) at 20 Hz. Velocity and acceleration are least squares fits on the ESP32. See [PROTOCOL.md](PROTOCOL.md).
 
 
+
+### Force sensor
+
+10 kg straight-bar load cell (4 wires) with an HX711 amplifier. Sketch: [`esp32/esp32-force-sensor/esp32-force-sensor.ino`](esp32/esp32-force-sensor/esp32-force-sensor.ino). Needs the "HX711 Arduino Library" by Bogdan Necula.
+
+| Load cell / HX711 | ESP32 |
+| --- | --- |
+| Load cell red / black / green / white | HX711 E+ / E- / A+ / A- |
+| HX711 VCC | 3V3 |
+| HX711 GND | GND |
+| HX711 DT | GPIO 18 |
+| HX711 SCK | GPIO 19 |
+
+Leave HX711 B+ and B- unconnected. Range about ±100 N (pull positive, push negative). Streams every HX711 sample: 10 per second, or 80 with the module's RATE pin tied to VCC. Zero with `RESET`, calibrate once with `CAL <grams>` (saved in flash). See [PROTOCOL.md](PROTOCOL.md).

@@ -5,11 +5,11 @@ Every sensor streams text lines to the web app over Bluetooth Low Energy (BLE) o
 ## Links
 
 ### BLE
-| Item | Rotary | Ultrasonic |
-| --- | --- | --- |
-| Service | `6e400001-b5a3-f393-e0a9-e50e24dcca9e` | `84668c16-9bf4-4832-894d-69a409b9569c` |
-| Notify characteristic (device to app) | `6e400002-b5a3-f393-e0a9-e50e24dcca9e` | `28c5000a-0b04-47cd-985d-610cb7c3d068` |
-| Command characteristic (app to device, write) | `6e400003-b5a3-f393-e0a9-e50e24dcca9e` | `9a15f3e6-d92d-4421-b12f-9b98e18965fd` |
+| Item | Rotary | Ultrasonic | Force |
+| --- | --- | --- | --- |
+| Service | `6e400001-b5a3-f393-e0a9-e50e24dcca9e` | `84668c16-9bf4-4832-894d-69a409b9569c` | `2e65c672-8114-4efd-8f4f-e217cfd95b15` |
+| Notify characteristic (device to app) | `6e400002-b5a3-f393-e0a9-e50e24dcca9e` | `28c5000a-0b04-47cd-985d-610cb7c3d068` | `1e678eca-3f66-4e0d-9c6f-ad489c473067` |
+| Command characteristic (app to device, write) | `6e400003-b5a3-f393-e0a9-e50e24dcca9e` | `9a15f3e6-d92d-4421-b12f-9b98e18965fd` | `bc095a95-efb1-4037-84a3-3e71d19d703d` |
 
 - The device advertises the service UUID. The web app filters its Bluetooth picker on the known service UUIDs.
 - Each notification is one whole line (about 55 bytes for data), UTF-8, with no newline. MTU is requested at 185 bytes.
@@ -24,9 +24,10 @@ Every sensor streams text lines to the web app over Bluetooth Low Energy (BLE) o
 ## Commands
 | Command | Effect |
 | --- | --- |
-| `START` | Zero the time base and sequence number, begin streaming a sample every 50 ms. |
+| `START` | Zero the time base and sequence number, begin streaming a sample every 50 ms (force: one per HX711 sample, 10 or 80 per second). |
 | `STOP` | Stop streaming. |
-| `RESET` | Rotary: zero the angle and count at the current position. Ultrasonic: no effect on the data (distance is always measured from the sensor face); replies `# RESET`. |
+| `RESET` | Rotary: zero the angle and count at the current position. Ultrasonic: no effect on the data (distance is always measured from the sensor face); replies `# RESET`. Force: zero (tare), the force now becomes 0 N. |
+| `CAL <grams>` | Force only. Calibrate with a known hanging mass after zeroing with no load, for example `CAL 1000`. Saved in flash. `CAL CLEAR` goes back to the built-in estimate. |
 | `NAME <1-20 chars>` | Save a new device name and restart. BLE advertises the new name after the restart. |
 | `ID` | (firmware 2.0) Reply with one ID line. |
 
@@ -66,6 +67,25 @@ One JSON object per line, every 50 ms:
 | `ok` | 1 when this sample is a fresh valid reading, 0 when the reading was out of range (0.02 to 4.5 m) or timed out and the last valid distance is repeated |
 
 ID reply: `{"type":"ultrasonic","fw":"2.0","name":"US-1"}`. The default name before `NAME` is `US-?`.
+
+## Data line (force)
+One JSON object per HX711 sample (10 per second, or 80 with the module's RATE pin tied to VCC):
+
+```
+{"t":150,"n":3,"force":4.9031,"counts":107345,"cal":1}
+```
+
+| Field | Meaning |
+| --- | --- |
+| `t` | Milliseconds since `START` |
+| `n` | Sample sequence number, starts at 0 on `START` |
+| `force` | Newtons (4 decimals). Positive when the load cell is pulled, negative when pushed |
+| `counts` | Load cell counts since the last zero (`RESET` or power on) |
+| `cal` | 1 when the sensor has been calibrated with `CAL`, 0 while it uses the built-in estimate (about 215 counts per gram, within about 20 %) |
+
+ID reply: `{"type":"force","fw":"2.0","name":"FS-1"}`. The default name before `NAME` is `FS-?`.
+
+Commands sent over BLE are queued and run in `loop()`, because `RESET` and `CAL` read the HX711 (about 1 to 2 s at 10 samples per second).
 
 ## Log lines
 Lines starting with `#` are status messages for people, not data. Examples (ultrasonic adds `# sensor timeout` and `# sensor ok, distance mm: <n>`): `# START`, `# STOP`, `# RESET`, `# device connected`, `# name saved: RS-2 - restarting`, `# unknown command: ID`.
