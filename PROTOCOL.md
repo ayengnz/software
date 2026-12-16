@@ -85,7 +85,7 @@ One JSON object per HX711 sample (10 per second, or 80 with the module's RATE pi
 
 ID reply: `{"type":"force","fw":"2.0","name":"FS-1"}`. The default name before `NAME` is `FS-?`.
 
-Commands sent over BLE are queued and run in `loop()`, because `RESET` and `CAL` read the HX711 (about 1 to 2 s at 10 samples per second).
+Commands sent over BLE are queued and run in `loop()`. `RESET` and `CAL` average the next readings in the background (10 and 20 readings), so streaming never pauses and `RESET` can be sent while streaming. The web app sends `START` on connect so the live reading shows straight away; its Start/Stop recording only decides which samples it keeps.
 
 ## Log lines
 Lines starting with `#` are status messages for people, not data. Examples (ultrasonic adds `# sensor timeout` and `# sensor ok, distance mm: <n>`): `# START`, `# STOP`, `# RESET`, `# device connected`, `# name saved: RS-2 - restarting`, `# unknown command: ID`.

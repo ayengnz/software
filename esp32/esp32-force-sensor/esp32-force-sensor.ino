@@ -14,6 +14,9 @@
  * Sample rate: the HX711 gives 10 samples/s, or 80 samples/s with its RATE pin
  * tied to VCC (a change on the module). Every sample is streamed as it arrives.
  *
+ * RESET (zero) can be sent at any time, also while streaming: it averages the next
+ * few readings in the background, so the data never pauses.
+ *
  * Force is positive when the load cell is pulled. If pulling reads negative before
  * calibration, flip SWAPPED_SIGNAL_WIRES. After CAL the sign is handled anyway.
  */
@@ -59,6 +62,14 @@ bool calibrated = false;
 
 long offsetCounts = 0;     // zero point (counts), set by RESET and at boot
 
+// Zero and calibration run in the background on the next readings, so streaming
+// never pauses (RESET can be sent at any time, also while recording).
+int  tareLeft = 0;         // readings still to collect for a zero
+long long tareSum = 0;
+int  calLeft = 0;          // readings still to collect for a calibration
+long long calSum = 0;
+float calGrams = 0;
+
 // streaming state (only touched in loop())
 bool streamingEnabled = false;
 unsigned long streamStartMs = 0;
@@ -70,7 +81,7 @@ BLECharacteristic* pNotifyCharacteristic = nullptr;
 BLECharacteristic* pCommandCharacteristic = nullptr;
 
 // Commands from BLE arrive on the BLE task. They are copied here and run in loop(),
-// so the HX711 is only ever read from one place (RESET and CAL read it too).
+// so the zero and calibration state is only touched from one place.
 portMUX_TYPE cmdMux = portMUX_INITIALIZER_UNLOCKED;
 char pendingCmd[64];
 volatile bool cmdPending = false;
@@ -94,9 +105,38 @@ void loadSettings() {
   }
 }
 
-void tare() {
-  offsetCounts = hx.read_average(TARE_SAMPLES);
-  Serial.printf("# zeroed, offset counts: %ld\n", offsetCounts);
+// Starts a zero (tare) over the next TARE_SAMPLES readings.
+void startTare() {
+  tareSum = 0;
+  tareLeft = TARE_SAMPLES;
+}
+
+// Feeds one reading to a running zero or calibration.
+void backgroundJobs(long raw) {
+  if (tareLeft > 0) {
+    tareSum += raw;
+    if (--tareLeft == 0) {
+      offsetCounts = (long)(tareSum / TARE_SAMPLES);
+      Serial.printf("# zeroed, offset counts: %ld\n", offsetCounts);
+    }
+  }
+  if (calLeft > 0) {
+    calSum += raw;
+    if (--calLeft == 0) {
+      long net = (long)(calSum / CAL_SAMPLES) - offsetCounts;
+      if (labs(net) < 1000) {
+        Serial.println("# CAL failed: almost no change in reading. Zero with no load, then hang the mass.");
+        return;
+      }
+      countsPerGram = (float)net / calGrams;
+      calibrated = true;
+      prefs.begin("sensor", false);
+      prefs.putFloat("cpg", countsPerGram);
+      prefs.putBool("cal", true);
+      prefs.end();
+      Serial.printf("# calibrated with %.1f g, counts per gram: %.4f\n", calGrams, countsPerGram);
+    }
+  }
 }
 
 /**
@@ -117,8 +157,8 @@ void handleCommand(String cmd) {
     Serial.println("# STOP");
   }
   else if (cmd == "RESET") {
-    // Zero (tare): the force right now becomes 0 N
-    tare();
+    // Zero (tare): the force right now becomes 0 N (over the next few readings)
+    startTare();
     Serial.println("# RESET");
   }
   else if (cmd.startsWith("CAL")) {
@@ -138,18 +178,11 @@ void handleCommand(String cmd) {
       Serial.println("# CAL needs the hanging mass in grams, e.g. CAL 1000");
       return;
     }
-    long net = hx.read_average(CAL_SAMPLES) - offsetCounts;
-    if (labs(net) < 1000) {
-      Serial.println("# CAL failed: almost no change in reading. Zero with no load, then hang the mass.");
-      return;
-    }
-    countsPerGram = (float)net / grams;
-    calibrated = true;
-    prefs.begin("sensor", false);
-    prefs.putFloat("cpg", countsPerGram);
-    prefs.putBool("cal", true);
-    prefs.end();
-    Serial.printf("# calibrated with %.1f g, counts per gram: %.4f\n", grams, countsPerGram);
+    // Averaged over the next CAL_SAMPLES readings, after any zero in progress
+    calGrams = grams;
+    calSum = 0;
+    calLeft = CAL_SAMPLES;
+    Serial.printf("# calibrating with %.1f g, keep the mass still\n", grams);
   }
   else if (cmd == "ID") {
     // One JSON line so the web app can tell what kind of sensor this is
@@ -224,9 +257,8 @@ void setup() {
   hx.begin(PIN_DOUT, PIN_SCK);
   if (!hx.wait_ready_timeout(2000)) {
     Serial.println("# HX711 not responding: check VCC/GND/DT/SCK wiring");
-  } else {
-    tare();
   }
+  startTare();   // zero on power up (nothing should be hanging on the sensor)
 
   Serial.println("# initializing BLE");
   BLEDevice::init(devName);
@@ -280,9 +312,14 @@ void loop() {
     handleCommand(String(buf));
   }
 
-  // One data line per HX711 sample (10 or 80 per second)
-  if (streamingEnabled && hx.is_ready()) {
+  // Every HX711 reading (10 or 80 per second) feeds a running zero or calibration,
+  // and becomes a data line while streaming.
+  if (hx.is_ready()) {
     long raw = hx.read();
+    // A calibration waits until a zero in progress has finished
+    if (tareLeft > 0) backgroundJobs(raw);
+    else if (calLeft > 0) backgroundJobs(raw);
+    if (!streamingEnabled) return;
     long net = raw - offsetCounts;
     float force = (float)net / countsPerGram / 1000.0f * GRAVITY;   // N
     unsigned long tMs = millis() - streamStartMs;
